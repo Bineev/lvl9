@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://7apdk658qs0s"]
+
+[ext_resource type="FontFile" uid="uid://bgouwx184cw6e" path="res://styles/KellySlab-Regular.ttf" id="1_hiv7y"]
+
+[resource]
+font = ExtResource("1_hiv7y")

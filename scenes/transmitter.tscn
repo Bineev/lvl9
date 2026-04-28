@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://vgvghdrbew0e"]
+
+[ext_resource type="Texture2D" uid="uid://cecjwoq7g37g3" path="res://img/emitter_with_shadow.png" id="1_jjvfu"]
+[ext_resource type="Script" uid="uid://bvo5ilm5wemdx" path="res://scripts/other/transmitter.gd" id="1_qlwrd"]
+
+[node name="Transmitter" type="TextureButton"]
+offset_right = 110.0
+offset_bottom = 116.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+focus_mode = 0
+texture_normal = ExtResource("1_jjvfu")
+stretch_mode = 4
+script = ExtResource("1_qlwrd")

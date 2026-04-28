@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://cg6ajhp3xvqcu"]
+
+[ext_resource type="Script" uid="uid://8hth5dtxhb5c" path="res://scripts/other/eldritch_eye.gd" id="1_t12dx"]
+[ext_resource type="Texture2D" uid="uid://dmdi0jaifxqv7" path="res://img/eye.png" id="2_t12dx"]
+[ext_resource type="StyleBox" uid="uid://c85uuv5k61xpl" path="res://styles/bar_not_fill.tres" id="3_t12dx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jn32"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="EldritchEye" type="Control"]
+custom_minimum_size = Vector2(300, 170)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1620.0
+offset_bottom = -910.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_t12dx")
+
+[node name="EyeBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_t12dx")
+expand_mode = 1
+
+[node name="ProgressFill" type="ProgressBar" parent="EyeBackground"]
+show_behind_parent = true
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 0
+offset_left = 74.0
+offset_top = 45.0
+offset_right = 224.0
+offset_bottom = 145.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0jn32")
+theme_override_styles/fill = ExtResource("3_t12dx")
+value = 50.0
+show_percentage = false

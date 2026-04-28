@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://yqqo3ot1hmys"]
+
+[ext_resource type="LabelSettings" uid="uid://7apdk658qs0s" path="res://styles/font_gray.tres" id="1_uq7rg"]
+[ext_resource type="Script" uid="uid://evhtxudaljtj" path="res://scripts/other/store_ui.gd" id="1_w34gb"]
+
+[node name="StoreUI" type="Control"]
+custom_minimum_size = Vector2(448, 0)
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_w34gb")
+
+[node name="CategoryStack" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="ClickGroup" type="VBoxContainer" parent="CategoryStack"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CategoryStack/ClickGroup"]
+layout_mode = 2
+label_settings = ExtResource("1_uq7rg")
+
+[node name="List" type="HBoxContainer" parent="CategoryStack/ClickGroup"]
+layout_mode = 2
+alignment = 1
+
+[node name="PassiveGroup" type="VBoxContainer" parent="CategoryStack"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CategoryStack/PassiveGroup"]
+layout_mode = 2
+label_settings = ExtResource("1_uq7rg")
+
+[node name="List" type="HBoxContainer" parent="CategoryStack/PassiveGroup"]
+layout_mode = 2
+alignment = 1
+
+[node name="CapGroup" type="VBoxContainer" parent="CategoryStack"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CategoryStack/CapGroup"]
+layout_mode = 2
+label_settings = ExtResource("1_uq7rg")
+
+[node name="List" type="HBoxContainer" parent="CategoryStack/CapGroup"]
+layout_mode = 2
+alignment = 1

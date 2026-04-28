@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://qygxb8qocwt"]
+
+[ext_resource type="Script" uid="uid://bullcb1metn1h" path="res://scripts/other/table_asset.gd" id="1_nhf7d"]
+
+[node name="TableAsset" type="Sprite2D"]
+script = ExtResource("1_nhf7d")
