@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c4qkeroqhorh"]
+[gd_scene load_steps=10 format=3 uid="uid://c4qkeroqhorh"]
 
 [ext_resource type="Script" uid="uid://de7vualhrooho" path="res://scripts/other/EnvironmentManager.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://chb8fli0i23n3" path="res://img/background1.png" id="1_sugp2"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cg6ajhp3xvqcu" path="res://scenes/eldritch_eye.tscn" id="2_0wfyh"]
 [ext_resource type="Shader" uid="uid://bvsy85oipjldw" path="res://shaders/glsl.gdshader" id="2_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dfpqquno7ftvs" path="res://scenes/corruption_ui.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b3phcysnors2q" path="res://scenes/manuscript_ui.tscn" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://yqqo3ot1hmys" path="res://scenes/store_ui.tscn" id="6_tefeu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tipki"]
@@ -46,6 +47,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="ManuscriptUI" parent="UILayer/HUD" instance=ExtResource("4_tipki")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="EldritchEye" parent="UILayer/HUD" instance=ExtResource("2_0wfyh")]
 layout_mode = 1

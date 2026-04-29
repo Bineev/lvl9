@@ -5,7 +5,7 @@ class_name UpgradeData
 @export var id: DataManager.Upgrade
 @export var display_name: String
 @export var capabilities: Array[DataManager.UpgradeType] = [DataManager.UpgradeType.CLICK]
-@export var description: String = ""
+@export_multiline var description: String = ""
 
 @export_group("Visuals")
 @export var sprite: Texture2D

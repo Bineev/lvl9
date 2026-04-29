@@ -5,6 +5,47 @@ var data: UpgradeData
 var time_passed: float = 0.0
 var is_jittering: bool = false
 
+func _ready():
+	# Подключаем проверку тика (добавь это в существующий _ready)
+	SignalManager.passive_tick_dispatched.connect(_on_passive_tick_received)
+
+
+func _on_passive_tick_received(id: DataManager.Upgrade):
+	if id == data.id:
+		_spawn_letter()
+
+func _spawn_letter():
+	var letter_scene = preload("res://scenes/eldritch_whisper.tscn")
+	var letter = letter_scene.instantiate()
+	
+	var ui_layer = get_tree().current_scene.get_node("UILayer")
+	ui_layer.add_child(letter)
+	
+	# 1. ЛОГИКА ВЫБОРА БУКВЫ
+	var final_char = ""
+	# 60% шанс выкинуть букву из манускрипта
+	if randf() < 0.6 and DataManager.manuscript_words.size() > 0:
+		# Выбираем случайное слово из списка слов манускрипта
+		var random_word = DataManager.manuscript_words.pick_random()
+		# Выбираем случайную букву из этого слова
+		var random_idx = randi() % random_word.length()
+		final_char = random_word[random_idx]
+	else:
+		# 40% шанс на случайный "мусор" из алфавита
+		var random_idx = randi() % DataManager.ETHER_ALPHABET.length()
+		final_char = DataManager.ETHER_ALPHABET[random_idx]
+	
+	var screen_pos = get_global_transform_with_canvas().get_origin()
+	
+	# Теперь буква — это UI элемент, её global_position — это пиксели экрана
+	letter.global_position = screen_pos + Vector2(0, -60)
+	letter.setup(final_char)
+	
+	# 3. ИНИЦИАЛИЗАЦИЯ
+	letter.setup(final_char)
+
+
+
 ## Инициализация ассета данными из ресурса .tres
 func setup(upgrade_resource: UpgradeData) -> void:
 	data = upgrade_resource

@@ -1,10 +1,81 @@
-[gd_scene load_steps=6 format=3 uid="uid://bye3n4vw75c17"]
+[gd_scene load_steps=12 format=3 uid="uid://bye3n4vw75c17"]
 
-[ext_resource type="StyleBox" uid="uid://csluikd48ncxu" path="res://styles/button_shrink_with_padding.tres" id="1_0mtax"]
-[ext_resource type="StyleBox" uid="uid://c2l5lxiiuxjda" path="res://styles/button_shrink_with_padding_hover.tres" id="2_ft41n"]
-[ext_resource type="StyleBox" uid="uid://dp7ny512jagrj" path="res://styles/button_shrink_with_padding_disable.tres" id="3_f4kwn"]
-[ext_resource type="LabelSettings" uid="uid://if0mv3lkdsk4" path="res://styles/font_red.tres" id="4_e5md8"]
 [ext_resource type="Script" uid="uid://c6nwcg6ndsnpe" path="res://scripts/other/store_item.gd" id="4_ft41n"]
+[ext_resource type="FontFile" uid="uid://bgouwx184cw6e" path="res://styles/KellySlab-Regular.ttf" id="6_f4kwn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fpd8u"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mtax"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2vu6"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4kwn"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ft41n"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f4kwn"]
+font = ExtResource("6_f4kwn")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fpd8u"]
+font = ExtResource("6_f4kwn")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_0mtax"]
+font = ExtResource("6_f4kwn")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_ft41n"]
+font = ExtResource("6_f4kwn")
 
 [node name="StoreItem" type="Button"]
 custom_minimum_size = Vector2(140, 160)
@@ -12,11 +83,11 @@ offset_right = 8.0
 offset_bottom = 8.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = ExtResource("1_0mtax")
-theme_override_styles/pressed = ExtResource("2_ft41n")
-theme_override_styles/hover = ExtResource("2_ft41n")
-theme_override_styles/hover_pressed = ExtResource("2_ft41n")
-theme_override_styles/disabled = ExtResource("3_f4kwn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fpd8u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0mtax")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c2vu6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_f4kwn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ft41n")
 script = ExtResource("4_ft41n")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -40,13 +111,19 @@ layout_mode = 2
 
 [node name="NameLabel" type="Label" parent="VBoxContainer/MarginContainer/Content"]
 layout_mode = 2
-label_settings = ExtResource("4_e5md8")
+label_settings = SubResource("LabelSettings_f4kwn")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="TierLabel" type="Label" parent="VBoxContainer/MarginContainer/Content"]
 layout_mode = 2
-label_settings = ExtResource("4_e5md8")
+label_settings = SubResource("LabelSettings_fpd8u")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="VBoxContainer/MarginContainer/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_0mtax")
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -56,6 +133,6 @@ size_flags_vertical = 3
 
 [node name="PriceLabel" type="Label" parent="VBoxContainer/MarginContainer/Content"]
 layout_mode = 2
-label_settings = ExtResource("4_e5md8")
+label_settings = SubResource("LabelSettings_ft41n")
 horizontal_alignment = 1
 autowrap_mode = 3

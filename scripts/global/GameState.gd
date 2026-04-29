@@ -21,6 +21,7 @@ var passive_timer: Timer = Timer.new()
 
 func _ready():
 	# 1. Создаем экземпляр класса Timer прямо здесь
+	DataManager.generate_random_phrase()
 	passive_timer = Timer.new()
 	# 1. Сначала добавляем в дерево
 	if not passive_timer.get_parent():
@@ -62,7 +63,8 @@ func _on_upgrade_purchased(upgrade_id: DataManager.Upgrade):
 		upgrade_levels[upgrade_id] += 1
 
 	_apply_level_up_effects(data)
-	
+	# Оповещаем магазин, что цифры (цена, интервал, доход) изменились
+	SignalManager.global_stats_changed.emit()
 	# ВАЖНО: Обновляем UI после вычета денег
 	# Передаем текущую порчу и 0 в дельту, чтобы сработал сигнал обновления
 	SignalManager.corruption_changed.emit(corruption, 0)
@@ -120,6 +122,7 @@ func _on_passive_tick():
 			# Накапливаем изменения
 			c_delta += power_c * data.mult_corr
 			i_delta += power_i * data.mult_ins
+			SignalManager.passive_tick_dispatched.emit(data.id)
 	
 	if c_delta > 0 or i_delta > 0:
 		_apply_resources(int(c_delta), i_delta)
@@ -139,6 +142,9 @@ func _apply_resources(c_delta: int, i_delta: float):
 	
 	if insanity >= 100.0:
 		SignalManager.event_ready.emit("choice_available")
+			# Сбрасываем безумие в 0, чтобы начать копить на следующее слово
+			# (Или в 5-10 для эффекта остаточного шока)
+		_reset_insanity_delayed()
 
 func add_insanity(amount: float):
 	insanity = clamp(insanity + amount, 0.0, 100.0)
@@ -163,3 +169,85 @@ func unlock_upgrade(id: DataManager.Upgrade):
 		available_in_store.append(id)
 		# Оповещаем магазин, что нужно перерисовать список
 		SignalManager.store_updated.emit()
+
+
+## Универсальная формула расчета силы апгрейда по уровням (теперь публичная)
+func calculate_current_power(base: float, step: float, level: int) -> float:
+	if level <= 0: return 0.0
+	var actual_step = step if step > 0 else base
+	return base + (actual_step * (level - 1))
+
+
+func apply_misclick_penalty():
+	# Рассчитываем штраф: берем текущий пассивный доход за один тик
+	var penalty = 0
+	for data in passive_modifiers:
+		var lvl = upgrade_levels.get(data.id, 0)
+		penalty += int(calculate_current_power(data.base_add_corr, data.step_add_corr, lvl))
+	
+	# Минимум 1, чтобы штраф всегда чувствовался
+	penalty = max(1, penalty)
+	
+	corruption = max(0, corruption - penalty)
+	SignalManager.corruption_changed.emit(corruption, -penalty)
+	
+	# Можно добавить эффект глитча при штрафе
+	print("ОШИБКА ШИФРА: -", penalty, " порчи")
+	# 1. Тряска экрана (Camera Shake)
+	# Если у тебя есть камера, вызови её метод. Если нет — тряхнем весь Main
+	var main = get_tree().current_scene
+	var tw = create_tween()
+	for i in 6:
+		var offset = Vector2(randf_range(-10, 10), randf_range(-10, 10))
+		tw.tween_property(main, "position", offset, 0.03)
+	tw.tween_property(main, "position", Vector2.ZERO, 0.03)
+	
+	# 2. Вычитаем порчу и уведомляем UI
+	corruption = max(0, corruption - penalty)
+	SignalManager.corruption_changed.emit(corruption, -penalty)
+	
+	# 3. Спавним текст штрафа в месте клика (см. пункт ниже)
+	_spawn_penalty_text(penalty)
+
+func _reset_insanity_delayed():
+	# Небольшая пауза, чтобы игрок увидел полное Око
+	await get_tree().create_timer(1.0).timeout
+	insanity = 0.0
+	SignalManager.insanity_changed.emit(insanity)
+
+
+# GameState.gd
+
+func _spawn_penalty_text(amount: int):
+	var label = Label.new()
+	label.text = "-%d" % amount
+	
+	# ПРИМЕНЯЕМ ШРИФТ ИЗ DATAMANAGER
+	if DataManager.ui_font:
+		label.add_theme_font_override("font", DataManager.ui_font)
+	
+	# Настройки стиля
+	label.add_theme_font_size_override("font_size", 42)
+	label.add_theme_color_override("font_color", DataManager.COLOR_PRISON_RED)
+	
+	# Добавляем обводку для читаемости на темном фоне
+	label.add_theme_constant_override("outline_size", 8)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+
+	# Добавляем в UILayer
+	var ui_layer = get_tree().current_scene.find_child("UILayer", true, false)
+	if ui_layer:
+		ui_layer.add_child(label)
+	
+	# Позиция (чуть выше курсора, чтобы не перекрывать его)
+	label.global_position = get_viewport().get_mouse_position() - Vector2(20, 50)
+	
+	# Анимация: "Отскакивание" вверх и падение
+	var tw = create_tween().set_parallel(true)
+	# Подпрыгивает и падает
+	tw.tween_property(label, "position:y", label.position.y - 40, 0.2).set_trans(Tween.TRANS_BOUNCE)
+	tw.chain().tween_property(label, "position:y", label.position.y + 120, 0.8).set_trans(Tween.TRANS_BOUNCE)
+	# Растворяется
+	tw.parallel().tween_property(label, "modulate:a", 0.0, 0.7).set_delay(0.3)
+	
+	tw.chain().tween_callback(label.queue_free)
